@@ -28,5 +28,9 @@ api.interceptors.response.use(
  */
 export async function ensureCsrfCookie(): Promise<void> {
   const origin = new URL(config.apiBaseUrl).origin;
-  await axios.get(`${origin}/sanctum/csrf-cookie`, { withCredentials: true });
+  try {
+    await axios.get(`${origin}/sanctum/csrf-cookie`, { withCredentials: true });
+  } catch (error) {
+    throw toApiError(error);
+  }
 }
