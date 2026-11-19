@@ -1,24 +1,45 @@
-import { render, screen } from '@testing-library/react';
-import { RouterProvider, createMemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
-import { routes } from './router';
+import { screen, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import * as auth from '../services/auth';
+import { renderApp } from '../test/render';
 
-function renderAt(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] });
-  render(<RouterProvider router={router} />);
-}
+vi.mock('../services/auth');
 
 describe('routes', () => {
-  it('renders the home page', () => {
-    renderAt('/');
-
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("Votre espace d'intelligence artificielle.");
+  beforeEach(() => {
+    vi.mocked(auth.fetchMe).mockResolvedValue(null);
   });
 
-  it('renders a 404 page for unknown paths with a way back home', () => {
-    renderAt('/does-not-exist');
+  it('renders the home page with sign-in and sign-up links for a visitor', async () => {
+    renderApp('/');
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('introuvable');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("Votre espace d'intelligence artificielle.");
+    expect(await screen.findByRole('link', { name: 'Créer un compte' })).toHaveAttribute('href', '/register');
+    expect(screen.getByRole('link', { name: 'Se connecter' })).toHaveAttribute('href', '/login');
+  });
+
+  it('renders a 404 page for unknown paths with a way back home', async () => {
+    renderApp('/does-not-exist');
+
+    expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('introuvable');
     expect(screen.getByRole('link', { name: /retour/i })).toHaveAttribute('href', '/');
+  });
+
+  it('keeps visitors out of the protected area and sends them to the login page', async () => {
+    const { router } = renderApp('/app');
+
+    expect(await screen.findByRole('heading', { name: 'Connexion' })).toBeInTheDocument();
+    await waitFor(() => expect(router.state.location.pathname).toBe('/login'));
+    expect(router.state.location.state).toEqual({ from: '/app' });
+  });
+
+  it('redirects a signed-in user away from the login page', async () => {
+    const { romain } = await import('../test/fixtures');
+    vi.mocked(auth.fetchMe).mockResolvedValue(romain);
+    vi.mocked(auth.fetchContexts).mockResolvedValue([]);
+
+    const { router } = renderApp('/login');
+
+    await waitFor(() => expect(router.state.location.pathname).toBe('/app'));
   });
 });

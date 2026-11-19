@@ -1,11 +1,19 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import * as auth from '../services/auth';
 import App from './App';
 
+vi.mock('../services/auth');
+
 describe('App', () => {
-  it('mounts with its providers and shows the home page', () => {
+  beforeEach(() => {
+    vi.mocked(auth.fetchMe).mockResolvedValue(null);
+  });
+
+  it('mounts with its providers and shows the home page', async () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Créer un compte' })).toBeInTheDocument();
   });
 });
