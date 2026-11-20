@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { createBrowserRouter, type RouteObject } from 'react-router-dom';
+import AppShell from '../components/AppShell';
 import PageLoading from '../components/PageLoading';
 import HomePage from '../pages/HomePage';
 import NotFoundPage from '../pages/NotFoundPage';
@@ -23,7 +24,15 @@ export const routes: RouteObject[] = [
   {
     element: <RequireAuth />,
     HydrateFallback: PageLoading,
-    children: [{ path: '/app', lazy: page(() => import('../pages/DashboardPage')) }],
+    children: [
+      {
+        element: <AppShell />,
+        children: [
+          { path: '/app', lazy: page(() => import('../pages/DashboardPage')) },
+          { path: '/app/wallet', lazy: page(() => import('../pages/WalletPage')) },
+        ],
+      },
+    ],
   },
   { path: '*', element: <NotFoundPage /> },
 ];
