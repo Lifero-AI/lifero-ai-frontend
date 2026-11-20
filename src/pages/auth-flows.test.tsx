@@ -3,16 +3,20 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '../services/apiError';
 import * as auth from '../services/auth';
+import * as wallet from '../services/wallet';
 import { useContextStore } from '../stores/contextStore';
-import { acmeContext, personalContext, romain, strongPassword } from '../test/fixtures';
+import { acmeContext, personalContext, personalWallet, romain, strongPassword } from '../test/fixtures';
 import { renderApp } from '../test/render';
 
 vi.mock('../services/auth');
+vi.mock('../services/wallet');
 
 beforeEach(() => {
   useContextStore.setState({ activeContext: null });
   vi.mocked(auth.fetchMe).mockResolvedValue(null);
   vi.mocked(auth.fetchContexts).mockResolvedValue([personalContext]);
+  vi.mocked(wallet.fetchWallet).mockResolvedValue(personalWallet);
+  vi.mocked(wallet.fetchTransactions).mockResolvedValue({ transactions: [], nextCursor: null });
 });
 
 async function fillLogin(email = 'romain@example.com', password = 'whatever') {

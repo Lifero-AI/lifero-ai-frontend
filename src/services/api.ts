@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { config } from '../config';
+import { useContextStore } from '../stores/contextStore';
 import { toApiError } from './apiError';
 
 export const api = axios.create({
@@ -10,9 +11,22 @@ export const api = axios.create({
   timeout: 30_000,
 });
 
-// Identifiant de corrélation : le backend le conserve et le renvoie (X-Request-Id).
+/** Valeur de l'en-tête X-Context pour le contexte actif (validé côté serveur à chaque requête). */
+export function contextHeader(): string | null {
+  const context = useContextStore.getState().activeContext;
+  if (!context) return null;
+
+  return context.type === 'organization' ? `organization:${context.id}` : 'personal';
+}
+
 api.interceptors.request.use((request) => {
+  // Identifiant de corrélation : le backend le conserve et le renvoie (X-Request-Id).
   request.headers.set('X-Request-Id', crypto.randomUUID());
+
+  // Contexte actif (espace personnel ou organisation) ; absent tant qu'aucun n'est choisi.
+  const context = contextHeader();
+  if (context) request.headers.set('X-Context', context);
+
   return request;
 });
 

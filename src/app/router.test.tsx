@@ -1,9 +1,11 @@
 import { screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import * as auth from '../services/auth';
+import * as wallet from '../services/wallet';
 import { renderApp } from '../test/render';
 
 vi.mock('../services/auth');
+vi.mock('../services/wallet');
 
 describe('routes', () => {
   beforeEach(() => {
@@ -37,6 +39,7 @@ describe('routes', () => {
     const { romain } = await import('../test/fixtures');
     vi.mocked(auth.fetchMe).mockResolvedValue(romain);
     vi.mocked(auth.fetchContexts).mockResolvedValue([]);
+    vi.mocked(wallet.fetchWallet).mockResolvedValue((await import('../test/fixtures')).personalWallet);
 
     const { router } = renderApp('/login');
 
