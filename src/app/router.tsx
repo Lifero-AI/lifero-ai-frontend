@@ -1,0 +1,40 @@
+import type { ComponentType } from 'react';
+import { createBrowserRouter, type RouteObject } from 'react-router-dom';
+import AppShell from '../components/AppShell';
+import PageLoading from '../components/PageLoading';
+import HomePage from '../pages/HomePage';
+import NotFoundPage from '../pages/NotFoundPage';
+import { GuestOnly, RequireAuth } from './guards';
+
+/** Charge une page à la demande : le bundle initial reste léger. */
+const page = (load: () => Promise<{ default: ComponentType }>) => async () => ({
+  Component: (await load()).default,
+});
+
+export const routes: RouteObject[] = [
+  { path: '/', element: <HomePage /> },
+  {
+    element: <GuestOnly />,
+    HydrateFallback: PageLoading,
+    children: [
+      { path: '/login', lazy: page(() => import('../pages/LoginPage')) },
+      { path: '/register', lazy: page(() => import('../pages/RegisterPage')) },
+    ],
+  },
+  {
+    element: <RequireAuth />,
+    HydrateFallback: PageLoading,
+    children: [
+      {
+        element: <AppShell />,
+        children: [
+          { path: '/app', lazy: page(() => import('../pages/DashboardPage')) },
+          { path: '/app/wallet', lazy: page(() => import('../pages/WalletPage')) },
+        ],
+      },
+    ],
+  },
+  { path: '*', element: <NotFoundPage /> },
+];
+
+export const createAppRouter = () => createBrowserRouter(routes);

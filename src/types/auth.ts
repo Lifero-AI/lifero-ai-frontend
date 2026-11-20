@@ -1,0 +1,20 @@
+/** Compte tel que renvoyé par GET /api/v1/me (champs publics uniquement). */
+export type User = {
+  id: string;
+  name: string;
+  email: string;
+  email_verified: boolean;
+  preferred_locale: 'fr' | 'en' | null;
+};
+
+export type LoginPayload = { email: string; password: string };
+
+export type RegisterPayload = {
+  name: string;
+  email: string;
+  password: string;
+  password_confirmation: string;
+};
+
+/** Enveloppe de succès de l'API : { data: ... } */
+export type DataEnvelope<T> = { data: T };
