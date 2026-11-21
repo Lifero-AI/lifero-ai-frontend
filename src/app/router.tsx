@@ -30,6 +30,7 @@ export const routes: RouteObject[] = [
         children: [
           { path: '/app', lazy: page(() => import('../pages/DashboardPage')) },
           { path: '/app/wallet', lazy: page(() => import('../pages/WalletPage')) },
+          { path: '/app/models', lazy: page(() => import('../pages/ModelsPage')) },
         ],
       },
     ],

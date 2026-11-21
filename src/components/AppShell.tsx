@@ -31,6 +31,9 @@ export default function AppShell() {
               <NavLink to="/app/wallet" className={navClass}>
                 Portefeuille
               </NavLink>
+              <NavLink to="/app/models" className={navClass}>
+                Modèles
+              </NavLink>
             </nav>
           </div>
           <div className="flex flex-wrap items-center gap-3">

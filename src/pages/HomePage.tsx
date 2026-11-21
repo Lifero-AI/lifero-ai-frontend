@@ -73,6 +73,9 @@ const faqs = [
   },
 ];
 
+/** Calculée une fois au chargement du module : un rendu doit rester pur. */
+const currentYear = new Date().getFullYear();
+
 export default function HomePage() {
   const { data: user } = useCurrentUser();
   const [selectedModel, setSelectedModel] = useState<DemoModel>('mistral');
@@ -370,7 +373,7 @@ export default function HomePage() {
             <Link to="/legal/privacy" className="transition hover:text-[#D6B56D]">Confidentialité</Link>
             <a href="mailto:hello@lifero.ai" className="transition hover:text-[#D6B56D]">Contact</a>
           </div>
-          <p>© {new Date().getFullYear()} Lifero AI. Tous droits réservés.</p>
+          <p>© {currentYear} Lifero AI. Tous droits réservés.</p>
         </div>
       </footer>
     </main>
