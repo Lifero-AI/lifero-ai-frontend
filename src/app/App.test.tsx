@@ -14,6 +14,6 @@ describe('App', () => {
     render(<App />);
 
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(await screen.findByRole('link', { name: 'Créer un compte' })).toBeInTheDocument();
+    expect((await screen.findAllByRole('link', { name: /Créer mon compte/ })).length).toBeGreaterThan(0);
   });
 });

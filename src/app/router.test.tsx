@@ -12,12 +12,25 @@ describe('routes', () => {
     vi.mocked(auth.fetchMe).mockResolvedValue(null);
   });
 
-  it('renders the home page with sign-in and sign-up links for a visitor', async () => {
+  it('renders the landing page with sign-in and sign-up links for a visitor', async () => {
     renderApp('/');
 
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("Votre espace d'intelligence artificielle.");
-    expect(await screen.findByRole('link', { name: 'Créer un compte' })).toHaveAttribute('href', '/register');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('intelligence artificielle');
+
+    const signUp = await screen.findAllByRole('link', { name: /Créer mon compte/ });
+    expect(signUp.length).toBeGreaterThan(0);
+    signUp.forEach((link) => expect(link).toHaveAttribute('href', '/register'));
     expect(screen.getByRole('link', { name: 'Se connecter' })).toHaveAttribute('href', '/login');
+  });
+
+  it('sends a signed-in user from the landing page to the application', async () => {
+    const { romain } = await import('../test/fixtures');
+    vi.mocked(auth.fetchMe).mockResolvedValue(romain);
+    renderApp('/');
+
+    const open = await screen.findAllByRole('link', { name: /Ouvrir mon espace/ });
+    open.forEach((link) => expect(link).toHaveAttribute('href', '/app'));
+    expect(screen.getByRole('link', { name: 'Mon espace' })).toHaveAttribute('href', '/app');
   });
 
   it('renders a 404 page for unknown paths with a way back home', async () => {
