@@ -1,3 +1,4 @@
+import type { ModelCategory } from '../types/catalog';
 import type { TransactionType } from '../types/wallet';
 
 const numbers = new Intl.NumberFormat('fr-FR');
@@ -24,4 +25,16 @@ export const transactionLabels: Record<TransactionType, string> = {
   refund: 'Remboursement',
   adjustment: 'Ajustement',
   reversal: 'Annulation',
+};
+
+/** « 100 000 jetons », « 1 000 000 jetons ». */
+export function formatTokens(count: number): string {
+  return `${numbers.format(count)} ${count > 1 ? 'jetons' : 'jeton'}`;
+}
+
+export const categoryLabels: Record<ModelCategory, string> = {
+  chat: 'Conversation',
+  reasoning: 'Raisonnement',
+  coding: 'Code',
+  multimodal: 'Multimodal',
 };
