@@ -14,6 +14,11 @@ export function formatNumber(amount: number): string {
   return numbers.format(amount);
 }
 
+/** Montant d'une recharge : « 5 000 FCFA » (le franc CFA XOF s'affiche FCFA). */
+export function formatAmount(amount: number, currency: string): string {
+  return `${formatNumber(amount)} ${currency === 'XOF' || currency === 'XAF' ? 'FCFA' : currency}`;
+}
+
 export function formatDateTime(iso: string): string {
   return dates.format(new Date(iso));
 }
