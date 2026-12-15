@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatCredits, formatDateTime, formatNumber, transactionLabels } from './format';
+import { categoryLabels, formatCredits, formatDateTime, formatNumber, formatTokens, transactionLabels } from './format';
 
 describe('format', () => {
   it('formats credits as whole numbers with French grouping', () => {
@@ -26,5 +26,11 @@ describe('format', () => {
       ['adjustment', 'bonus', 'consumption', 'refund', 'reversal', 'topup'],
     );
     expect(transactionLabels.consumption).toBe('Consommation');
+  });
+
+  it('formats token counts and labels every model category', () => {
+    expect(formatTokens(100_000).replace(/\s/g, ' ')).toBe('100 000 jetons');
+    expect(formatTokens(1)).toBe('1 jeton');
+    expect(Object.keys(categoryLabels).sort()).toEqual(['chat', 'coding', 'multimodal', 'reasoning']);
   });
 });

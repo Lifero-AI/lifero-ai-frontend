@@ -28,8 +28,14 @@ export default function AppShell() {
               <NavLink to="/app" end className={navClass}>
                 Accueil
               </NavLink>
+              <NavLink to="/app/chat" className={navClass}>
+                Chat
+              </NavLink>
               <NavLink to="/app/wallet" className={navClass}>
                 Portefeuille
+              </NavLink>
+              <NavLink to="/app/models" className={navClass}>
+                Modèles
               </NavLink>
             </nav>
           </div>

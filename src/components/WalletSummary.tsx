@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useWallet } from '../hooks/useWallet';
 import { describeError } from '../lib/formErrors';
 import { formatCredits, formatNumber } from '../lib/format';
@@ -45,6 +46,14 @@ export default function WalletSummary() {
           <dd className="font-medium text-slate-100">{formatNumber(wallet.reserved)}</dd>
         </div>
       </dl>
+      {wallet.status === 'active' ? (
+        <Link
+          to="/app/wallet/recharge"
+          className="mt-5 inline-flex rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+        >
+          Recharger mon portefeuille
+        </Link>
+      ) : null}
       {wallet.status !== 'active' ? (
         <p className="mt-4 text-sm text-amber-300">
           Ce portefeuille est {wallet.status === 'frozen' ? 'gelé' : 'fermé'} : aucune opération n'est possible.

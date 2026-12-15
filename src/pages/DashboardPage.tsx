@@ -46,6 +46,19 @@ export default function DashboardPage() {
           ) : null}
         </section>
 
+        <section aria-labelledby="chat-title" className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+          <h2 id="chat-title" className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-400">
+            Intelligence artificielle
+          </h2>
+          <p className="mt-3 text-slate-300">Posez une question à l'un des modèles disponibles ; chaque réponse affiche son prix en crédits.</p>
+          <Link
+            to="/app/chat"
+            className="mt-4 inline-block rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-amber-300"
+          >
+            Démarrer une conversation
+          </Link>
+        </section>
+
         <section aria-labelledby="wallet-title" className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
           <div className="flex items-center justify-between gap-4">
             <h2 id="wallet-title" className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-400">

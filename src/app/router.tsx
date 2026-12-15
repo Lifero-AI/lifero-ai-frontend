@@ -29,7 +29,13 @@ export const routes: RouteObject[] = [
         element: <AppShell />,
         children: [
           { path: '/app', lazy: page(() => import('../pages/DashboardPage')) },
+          { path: '/app/chat', lazy: page(() => import('../pages/ChatPage')) },
+          { path: '/app/chat/:conversationId', lazy: page(() => import('../pages/ChatPage')) },
           { path: '/app/wallet', lazy: page(() => import('../pages/WalletPage')) },
+          { path: '/app/wallet/recharge', lazy: page(() => import('../pages/RechargePage')) },
+          { path: '/app/wallet/recharge/result', lazy: page(() => import('../pages/RechargeResultPage')) },
+          { path: '/app/wallet/recharge/simulator', lazy: page(() => import('../pages/RechargeSimulatorPage')) },
+          { path: '/app/models', lazy: page(() => import('../pages/ModelsPage')) },
         ],
       },
     ],
