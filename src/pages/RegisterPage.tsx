@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import AuthLayout from '../components/AuthLayout';
 import Alert from '../components/ui/Alert';
 import Button from '../components/ui/Button';
@@ -11,9 +11,9 @@ import { applyServerErrors } from '../lib/formErrors';
 import { registerSchema, type RegisterForm } from '../schemas/auth';
 
 export default function RegisterPage() {
-  const navigate = useNavigate();
   const registerUser = useRegister();
   const [formError, setFormError] = useState<string | null>(null);
+  const [sentTo, setSentTo] = useState<string | null>(null);
 
   const {
     register,
@@ -29,11 +29,30 @@ export default function RegisterPage() {
     setFormError(null);
     try {
       await registerUser.mutateAsync(values);
-      navigate('/app', { replace: true });
+      setSentTo(values.email.trim());
     } catch (error) {
       setFormError(applyServerErrors(error, setError, ['name', 'email', 'password']));
     }
   });
+
+  // Réponse neutre : on ne dit jamais si le compte existait déjà ; on invite à consulter sa boîte mail.
+  if (sentTo !== null) {
+    return (
+      <AuthLayout title="Vérifiez votre boîte mail" subtitle="Dernière étape avant de commencer.">
+        <div className="space-y-4" role="status">
+          <p className="text-slate-200">
+            Si cette adresse peut être utilisée, un e-mail de confirmation vient d&apos;être envoyé à <strong>{sentTo}</strong>.
+          </p>
+          <p className="text-sm text-slate-400">
+            Cliquez sur le lien qu&apos;il contient (valable 24 heures), puis connectez-vous. Pensez à vérifier vos courriers indésirables.
+          </p>
+          <Link to="/login" className="inline-block font-medium text-amber-400 underline underline-offset-4">
+            Aller à la connexion
+          </Link>
+        </div>
+      </AuthLayout>
+    );
+  }
 
   return (
     <AuthLayout

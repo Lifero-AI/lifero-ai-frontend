@@ -41,9 +41,6 @@ export default function DashboardPage() {
           ) : (
             <p className="mt-3 text-slate-400">{isLoading ? 'Chargement…' : 'Aucun espace disponible.'}</p>
           )}
-          {user && !user.email_verified ? (
-            <p className="mt-4 text-sm text-slate-400">Adresse e-mail non vérifiée.</p>
-          ) : null}
         </section>
 
         <section aria-labelledby="chat-title" className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">

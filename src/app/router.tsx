@@ -14,6 +14,15 @@ const page = (load: () => Promise<{ default: ComponentType }>) => async () => ({
 export const routes: RouteObject[] = [
   { path: '/', element: <HomePage /> },
   {
+    // Pages ouvertes depuis un e-mail : accessibles connecté ou non (on peut cliquer un lien depuis un autre navigateur).
+    HydrateFallback: PageLoading,
+    children: [
+      { path: '/forgot-password', lazy: page(() => import('../pages/ForgotPasswordPage')) },
+      { path: '/reset-password', lazy: page(() => import('../pages/ResetPasswordPage')) },
+      { path: '/verify-email', lazy: page(() => import('../pages/VerifyEmailPage')) },
+    ],
+  },
+  {
     element: <GuestOnly />,
     HydrateFallback: PageLoading,
     children: [
