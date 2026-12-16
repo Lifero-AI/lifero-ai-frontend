@@ -71,6 +71,11 @@ export default function LoginPage() {
           error={errors.password?.message}
           {...register('password')}
         />
+        <p className="text-right text-sm">
+          <Link to="/forgot-password" className="text-slate-400 underline underline-offset-4 hover:text-white">
+            Mot de passe oublié ?
+          </Link>
+        </p>
         <Button type="submit" loading={isSubmitting} className="w-full">
           {isSubmitting ? 'Connexion…' : 'Se connecter'}
         </Button>

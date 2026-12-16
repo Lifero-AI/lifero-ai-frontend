@@ -37,5 +37,19 @@ export const registerSchema = z
     message: 'Les mots de passe ne correspondent pas.',
   });
 
+export const forgotPasswordSchema = z.object({ email });
+
+export const resetPasswordSchema = z
+  .object({
+    password: passwordPolicy,
+    password_confirmation: z.string().min(1, 'Confirmez le mot de passe.'),
+  })
+  .refine((values) => values.password === values.password_confirmation, {
+    path: ['password_confirmation'],
+    message: 'Les mots de passe ne correspondent pas.',
+  });
+
 export type LoginForm = z.infer<typeof loginSchema>;
 export type RegisterForm = z.infer<typeof registerSchema>;
+export type ForgotPasswordForm = z.infer<typeof forgotPasswordSchema>;
+export type ResetPasswordForm = z.infer<typeof resetPasswordSchema>;

@@ -5,9 +5,12 @@ export const romain: User = {
   id: '01a1f35f-c80a-7e04-9313-e25516297516',
   name: 'Romain Akpo',
   email: 'romain@example.com',
-  email_verified: false,
+  email_verified: true,
   preferred_locale: 'fr',
 };
+
+/** Compte qui n'a pas encore confirmé son adresse e-mail. */
+export const unverifiedRomain: User = { ...romain, email_verified: false };
 
 export const personalContext: ActiveContext = { type: 'personal', id: romain.id, label: 'Espace personnel' };
 export const acmeContext: ActiveContext = { type: 'organization', id: 'org-acme', label: 'Acme SARL', role: 'admin' };
