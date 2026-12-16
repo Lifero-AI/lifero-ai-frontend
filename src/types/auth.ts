@@ -16,5 +16,15 @@ export type RegisterPayload = {
   password_confirmation: string;
 };
 
+export type ResetPasswordPayload = {
+  token: string;
+  email: string;
+  password: string;
+  password_confirmation: string;
+};
+
+/** Les trois valeurs du lien de vérification reçu par e-mail. */
+export type VerifyEmailParams = { id: string; expires: string; signature: string };
+
 /** Enveloppe de succès de l'API : { data: ... } */
 export type DataEnvelope<T> = { data: T };

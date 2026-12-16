@@ -4,6 +4,7 @@ import { redirectExternal, resolveCheckoutTarget } from '../../lib/checkout';
 import { creditsForAmount } from '../../lib/credits';
 import { formatAmount, formatNumber } from '../../lib/format';
 import { describePaymentError } from '../../lib/paymentErrors';
+import { useCurrentUser } from '../../hooks/useAuth';
 import { useCreatePayment, usePaymentMethods } from '../../hooks/usePayments';
 import { describeError } from '../../lib/formErrors';
 import { toApiError } from '../../services/apiError';
@@ -25,6 +26,9 @@ export default function RechargeForm() {
   const context = useContextStore((state) => state.activeContext);
   const methods = usePaymentMethods();
   const create = useCreatePayment();
+  const { data: me } = useCurrentUser();
+  // Recharger exige une adresse vérifiée (ADR-0013) : on le dit avant que l'utilisateur ne remplisse tout le formulaire.
+  const unverified = me?.email_verified === false;
 
   const [countryCode, setCountryCode] = useState<string | null>(null);
   const [methodId, setMethodId] = useState<string | null>(null);
@@ -65,7 +69,7 @@ export default function RechargeForm() {
   const amount = parseAmount(amountText);
   const outOfRange = method !== null && amount !== null && (amount < method.min_amount || amount > method.max_amount);
   const credits = amount !== null && method !== null && !outOfRange ? creditsForAmount(amount, creditValueMicroXof) : null;
-  const canPay = method !== null && amount !== null && !outOfRange && credits !== null && credits > 0 && !create.isPending && !redirecting;
+  const canPay = !unverified && method !== null && amount !== null && !outOfRange && credits !== null && credits > 0 && !create.isPending && !redirecting;
 
   const amountProblem =
     amountText.trim() === ''
@@ -121,6 +125,12 @@ export default function RechargeForm() {
       {context ? (
         <p className="text-sm text-slate-400">
           Recharge du portefeuille : <span className="font-medium text-slate-200">{context.label}</span>
+        </p>
+      ) : null}
+
+      {unverified ? (
+        <p role="status" className="rounded-xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
+          Pour recharger, confirmez d&apos;abord votre adresse e-mail : un lien vous a été envoyé à l&apos;inscription. Le bandeau en haut de la page permet d&apos;en redemander un.
         </p>
       ) : null}
 

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import Logo from './Logo';
 
-type Props = { title: string; subtitle: string; children: ReactNode; footer: ReactNode };
+type Props = { title: string; subtitle: string; children: ReactNode; footer?: ReactNode };
 
 export default function AuthLayout({ title, subtitle, children, footer }: Props) {
   return (
@@ -15,7 +15,7 @@ export default function AuthLayout({ title, subtitle, children, footer }: Props)
         <p className="mt-2 text-sm text-slate-400">{subtitle}</p>
         <div className="mt-6">{children}</div>
       </div>
-      <p className="mt-6 text-sm text-slate-400">{footer}</p>
+      {footer ? <p className="mt-6 text-sm text-slate-400">{footer}</p> : null}
     </main>
   );
 }

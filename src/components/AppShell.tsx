@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useLogout } from '../hooks/useAuth';
 import { useContexts } from '../hooks/useContexts';
+import EmailVerificationBanner from './EmailVerificationBanner';
 import Logo from './Logo';
 import Button from './ui/Button';
 
@@ -64,6 +65,8 @@ export default function AppShell() {
           </div>
         </div>
       </header>
+
+      <EmailVerificationBanner />
 
       <Outlet />
     </div>
