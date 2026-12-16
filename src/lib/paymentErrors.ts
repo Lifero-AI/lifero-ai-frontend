@@ -19,6 +19,8 @@ export function describePaymentError(error: unknown): string {
       return "Ce moyen de paiement n'est plus disponible. Choisissez-en un autre.";
     case 'forbidden':
       return "Vous n'avez pas la permission de recharger le portefeuille de cet espace. Cette action est réservée au propriétaire et au responsable de la facturation.";
+    case 'email_not_verified':
+      return "Confirmez d'abord votre adresse e-mail (un lien vous a été envoyé à l'inscription) pour pouvoir recharger votre portefeuille.";
     case 'idempotency_conflict':
       return "Cette demande a déjà été utilisée avec un autre montant. Modifiez le montant puis réessayez.";
     case 'network_error':
