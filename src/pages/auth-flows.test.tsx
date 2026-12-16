@@ -117,19 +117,24 @@ describe('registration', () => {
     await user.click(screen.getByRole('button', { name: 'Créer mon compte' }));
   }
 
-  it('creates the account and opens the dashboard', async () => {
-    vi.mocked(auth.register).mockResolvedValue(romain);
-    renderApp('/register');
+  it('asks the user to check the mailbox, without signing in or revealing anything about the address', async () => {
+    vi.mocked(auth.register).mockResolvedValue(undefined);
+    const { router } = renderApp('/register');
 
     await fillRegister();
 
-    expect(await screen.findByRole('heading', { name: 'Bonjour, Romain Akpo' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Vérifiez votre boîte mail' })).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Si cette adresse peut être utilisée');
+    expect(screen.getByRole('status')).toHaveTextContent('romain@example.com');
+    expect(screen.getByRole('link', { name: 'Aller à la connexion' })).toHaveAttribute('href', '/login');
+    expect(router.state.location.pathname).toBe('/register');
     expect(auth.register).toHaveBeenCalledWith({
       name: 'Romain Akpo',
       email: 'romain@example.com',
       password: strongPassword,
       password_confirmation: strongPassword,
     });
+    expect(screen.queryByText(/existe déjà|déjà utilisée|déjà inscrit/i)).not.toBeInTheDocument();
   });
 
   it('refuses a weak password or a mismatch before calling the API', async () => {
@@ -142,21 +147,31 @@ describe('registration', () => {
     expect(auth.register).not.toHaveBeenCalled();
   });
 
-  it('shows a duplicate email error from the server on the email field', async () => {
+  it('places a server validation error on its field', async () => {
     vi.mocked(auth.register).mockRejectedValue(
       new ApiError({
         message: 'Les données fournies sont invalides.',
         code: 'validation_error',
         status: 422,
-        details: { email: ['Cette valeur de adresse e-mail est déjà utilisée.'] },
+        details: { password: ['Le mot de passe est trop courant.'] },
       }),
     );
     renderApp('/register');
 
     await fillRegister();
 
-    expect(await screen.findByText('Cette valeur de adresse e-mail est déjà utilisée.')).toBeInTheDocument();
-    expect(screen.getByLabelText('Adresse e-mail')).toHaveAttribute('aria-invalid', 'true');
+    expect(await screen.findByText('Le mot de passe est trop courant.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Mot de passe')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.queryByRole('heading', { name: 'Vérifiez votre boîte mail' })).not.toBeInTheDocument();
+  });
+
+  it('explains rate limiting without claiming anything about the account', async () => {
+    vi.mocked(auth.register).mockRejectedValue(new ApiError({ message: 'Trop de requêtes.', code: 'too_many_requests', status: 429, details: {} }));
+    renderApp('/register');
+
+    await fillRegister();
+
+    expect(await screen.findByText('Trop de tentatives. Réessayez dans quelques instants.')).toBeInTheDocument();
   });
 });
 
