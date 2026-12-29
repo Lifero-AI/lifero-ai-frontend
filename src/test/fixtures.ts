@@ -6,10 +6,14 @@ export const romain: User = {
   name: 'Romain Akpo',
   email: 'romain@example.com',
   email_verified: true,
+  is_platform_admin: false,
   preferred_locale: 'fr',
 };
 
 /** Compte qui n'a pas encore confirmé son adresse e-mail. */
+/** Administrateur de la plateforme. */
+export const adminRomain: User = { ...romain, is_platform_admin: true };
+
 export const unverifiedRomain: User = { ...romain, email_verified: false };
 
 export const personalContext: ActiveContext = { type: 'personal', id: romain.id, label: 'Espace personnel' };
