@@ -4,6 +4,8 @@ export type User = {
   name: string;
   email: string;
   email_verified: boolean;
+  /** Administrateur de la plateforme (désigné par le serveur) : affiche l'accès à la console. */
+  is_platform_admin: boolean;
   preferred_locale: 'fr' | 'en' | null;
 };
 

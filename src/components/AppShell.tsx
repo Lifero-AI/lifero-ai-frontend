@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { useLogout } from '../hooks/useAuth';
+import { useCurrentUser, useLogout } from '../hooks/useAuth';
 import { useContexts } from '../hooks/useContexts';
 import EmailVerificationBanner from './EmailVerificationBanner';
 import Logo from './Logo';
@@ -13,6 +13,7 @@ export default function AppShell() {
   const navigate = useNavigate();
   const { contexts, active, select, isLoading } = useContexts();
   const logout = useLogout();
+  const { data: me } = useCurrentUser();
 
   const onLogout = async () => {
     await logout.mutateAsync();
@@ -38,6 +39,11 @@ export default function AppShell() {
               <NavLink to="/app/models" className={navClass}>
                 Modèles
               </NavLink>
+              {me?.is_platform_admin ? (
+                <NavLink to="/admin" className={navClass}>
+                  Administration
+                </NavLink>
+              ) : null}
             </nav>
           </div>
           <div className="flex flex-wrap items-center gap-3">
