@@ -41,6 +41,18 @@ export const routes: RouteObject[] = [
           { path: '/app/chat', lazy: page(() => import('../pages/ChatPage')) },
           { path: '/app/chat/:conversationId', lazy: page(() => import('../pages/ChatPage')) },
           { path: '/app/wallet', lazy: page(() => import('../pages/WalletPage')) },
+          {
+            // Console d'administration : la porte (administrateur + double authentification) enveloppe toutes les pages.
+            path: '/admin',
+            lazy: page(() => import('../components/admin/AdminGate')),
+            children: [
+              { index: true, lazy: page(() => import('../pages/admin/AdminOverviewPage')) },
+              { path: 'exchange-rate', lazy: page(() => import('../pages/admin/AdminExchangeRatePage')) },
+              { path: 'models', lazy: page(() => import('../pages/admin/AdminModelsPage')) },
+              { path: 'payment-methods', lazy: page(() => import('../pages/admin/AdminPaymentMethodsPage')) },
+              { path: 'audit', lazy: page(() => import('../pages/admin/AdminAuditPage')) },
+            ],
+          },
           { path: '/app/wallet/recharge', lazy: page(() => import('../pages/RechargePage')) },
           { path: '/app/wallet/recharge/result', lazy: page(() => import('../pages/RechargeResultPage')) },
           { path: '/app/wallet/recharge/simulator', lazy: page(() => import('../pages/RechargeSimulatorPage')) },
